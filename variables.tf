@@ -103,6 +103,10 @@ Optional:
         - min_target_capacity (optional)
         - single_availability_zone (optional)
         - single_instance_type (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -225,6 +229,11 @@ EOT
       min_target_capacity      = optional(number)
       single_availability_zone = optional(bool)
       single_instance_type     = optional(bool)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

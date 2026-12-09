@@ -177,5 +177,14 @@ resource "aws_ec2_fleet" "ec2_fleets" {
       single_instance_type     = spot_options.value.single_instance_type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
